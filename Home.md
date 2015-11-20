@@ -1,1 +1,1 @@
-Welcome to the fathom wiki!
+docs/index.md
