@@ -42,4 +42,5 @@ pages:
       - 'Fathom-JCache' : 'jcache.md'
       - 'Fathom-JMX' : 'jmx.md'
       - 'Fathom-Quartz' : 'quartz.md'
+      - 'Fathom-X509' : 'x509.md'
       - 'Fathom-Test-Tools' : 'testing.md'
