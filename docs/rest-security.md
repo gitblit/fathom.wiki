@@ -129,9 +129,9 @@ If you want easy access to the *account* associated with a request you may speci
 public class EmployeesController extends Controller {
 
   @GET("/{id: [0-9]+}")
-  @Produces({Produces.JSON, Produces.XML})
+  @Produces(Produces.JSON)
   @Metered
-  public void viewEmployee(int id, @Auth Account account) {
+  public void getEmployee(int id, @Auth Account account) {
     // authorize the request
     account.checkPermission("employee:view:" + id);
 
@@ -140,7 +140,7 @@ public class EmployeesController extends Controller {
     if (employee == null) {
       getResponse().notFound().send("Failed to find employee {}!", id);
     } else {
-      getResponse().ok().send(employee);
+      getResponse().ok().json().send(employee);
     }
   }
 }
@@ -148,16 +148,16 @@ public class EmployeesController extends Controller {
 
 ### Controller Method Basic Authentication
 
-If you want to quickly guard a controller or controller method with HTTP BASIC authentication, annotate it with `@BasicAuth`.
+If you want to quickly guard a controller or controller method with HTTP BASIC authentication, annotate it with `@BasicAuth` to require authentication.
 
 ```java
 @Path("/employees")
 public class EmployeesController extends Controller {
 
   @GET("/{id: [0-9]+}")  
-  @Produces({Produces.JSON, Produces.XML})  
+  @Produces({Produces.JSON})  
   @BasicAuth
-  public void viewEmployee(int id, @Auth Account account) {
+  public void getEmployee(int id, @Auth Account account) {
     // authorize the request
     account.checkPermission("employee:view:" + id);
 
@@ -166,7 +166,35 @@ public class EmployeesController extends Controller {
     if (employee == null) {
       getResponse().notFound().send("Failed to find employee {}!", id);
     } else {
-      getResponse().bind("employee", employee).render("view/employee");
+      getResponse().ok().json().send(employee);
+    }
+  }
+}
+```
+
+### Controller Method Basic Authentication (Passive)
+
+If you want to quickly guard a controller or controller method with HTTP BASIC authentication, annotate it with `@PassiveBasicAuth` to authenticate the request if there are credentials, and otherwise let it pass-through.  This may be useful if you are controlling the quantity or detail of returned content, rather than policing the request url.
+
+```java
+@Path("/employees")
+public class EmployeesController extends Controller {
+
+  @GET("/{id: [0-9]+}")  
+  @Produces({Produces.JSON, Produces.XML})  
+  @PassiveBasicAuth
+  public void getEmployee(int id, @Auth Account account) {
+    // The method parameter name "id" matches the url parameter name "id"
+    Employee employee = employeeDao.get(id);
+    if (employee == null) {
+      getResponse().notFound().send("Failed to find employee {}!", id);
+    } else {
+      // authorize the request
+      if (!account.hasPermission("employee:password:" + id)) {
+        employee.setPassword(null);
+      }
+
+      getResponse().ok().json().send(employee);
     }
   }
 }
@@ -181,7 +209,7 @@ If you want to quickly guard a controller or controller method with HTTP FORM au
 public class EmployeesController extends Controller {
 
   @GET("/{id: [0-9]+}")  
-  @Produces({Produces.JSON, Produces.XML})  
+  @Produces(Produces.HTML)  
   @FormAuth
   public void viewEmployee(int id, @Auth Account account) {
     // authorize the request
