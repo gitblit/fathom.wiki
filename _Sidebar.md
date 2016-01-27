@@ -26,4 +26,5 @@
     - [[Fathom-JMX|jmx]]
     - [[Fathom-Quartz|quartz]]
     - [[Fathom-X509|x509]]
+    - [[Fathom-XMLRPC|xmlrpc]]
     - [[Fathom-Test-Tools|testing]]

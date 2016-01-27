@@ -138,13 +138,13 @@ A [RESTful] web API is an http/https service that processes resource requests (/
 
 RESTful web APIs typically...
 
-- Produce `application/json`, `application/xml`, `application/x-yaml`
+- Produce `application/json`, `application/xml`, `application/x-yaml`, `text/plain`
 and
-- Consume `application/json`, `application/xml`, `application/x-yaml`, `application/x-www-form-urlencoded`, and/or `multipart/form-data`
+- Consume `application/json`, `application/xml`, `application/x-yaml`, `text/plain`, `application/x-www-form-urlencoded`, and/or `multipart/form-data`
 
 In order for a Fathom controller route to be registered in your Swagger specification...
 
-1. the route must declare that it `@Produces` one or more aforementioned *content-types*
+1. the route must declare that it `@Produces` one or more of the aforementioned *content-types*
 2. the route must declare one of the following http verbs: `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@OPTIONS`
 3. the route must declare at least one `@Return` specification
 4. the route and it's declaring controller are NOT annotated with `@Undocumented`

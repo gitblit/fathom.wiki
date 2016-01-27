@@ -43,4 +43,5 @@ pages:
       - 'Fathom-JMX' : 'jmx.md'
       - 'Fathom-Quartz' : 'quartz.md'
       - 'Fathom-X509' : 'x509.md'
+      - 'Fathom-XMLRPC' : 'xmlrpc.md'
       - 'Fathom-Test-Tools' : 'testing.md'
