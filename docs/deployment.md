@@ -70,15 +70,15 @@ symlink_java: true
 
 These instructions assume you have root permissions.
 
-1. Unpack the Stork tarball to a directory that we'll call *$APPDIR*
-2. `cp $APPDIR/share/init.d/$SERVICE.init /etc/init.d/$SERVICE` where *$SERVICE* is the name of your service as defined in your launcher definition.
+1. Unpack the Stork tarball to `/opt/$SERVICE` where *$SERVICE* is the `name` of your service as defined in your launcher definition.
+2. `cp /opt/$SERVICE/share/init.d/$SERVICE.init /etc/init.d/$SERVICE`
 3. `update-rc.d $SERVICE defaults`
 
 #### Declaring Environment Variables (Linux)
 
-The Stork service scripts will set environment variables defined in `/etc/default/$SERVICE`, where *$SERVICE* is the name of your service as defined in your launcher definition.
+The Stork service scripts will set environment variables defined in `/etc/default/$SERVICE`
 
-    echo "MYAPP_HOME=/opt/myapp-data" > /etc/default/$SERVICE
+    echo "MYAPP_DATA=/opt/myapp-data" > /etc/default/$SERVICE
 
 ##### Basic Service Administration (Linux)
 
@@ -124,11 +124,11 @@ In a typical Fathom application it's very easy to generate a 25MB+ distribution.
 
 Environment variables may be used by your microservice in your `default.conf` configuration file to make it easier to keep your data separate from your installation.
 
-In this example we are defining a home directory of `data/` which is located within the working directory (`user.dir`) of your microservice.  We are also *conditionally* redefining that location to the value specified in the `MYAPP_HOME` environment variable, *if that environment variable exists*.
+In this example we are defining a home directory of `data/` which is located within the working directory (`user.dir`) of your microservice.  We are also *conditionally* redefining that location to the value specified in the `MYAPP_DATA` environment variable, *if that environment variable exists*.
 
 ```hocon
-myapp.home = "data/"
-myapp.home = ${?MYAPP_HOME}
+myapp.data = "data/"
+myapp.data = ${?MYAPP_DATA}
 ```
 
 [Stork]: https://github.com/fizzed/stork
