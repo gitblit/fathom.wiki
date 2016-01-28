@@ -74,11 +74,22 @@ These instructions assume you have root permissions.
 2. `cp /opt/$SERVICE/share/init.d/$SERVICE.init /etc/init.d/$SERVICE`
 3. `update-rc.d $SERVICE defaults`
 
+!!! Note
+    Your microservice will run as *root* by default.
+
 #### Declaring Environment Variables (Linux)
 
 The Stork service scripts will set environment variables defined in `/etc/default/$SERVICE`
 
     echo "MYAPP_DATA=/opt/myapp-data" > /etc/default/$SERVICE
+
+#### Running your Microservice as a different user
+
+1. Modify `/etc/init.d/$SERVICE` and specify a different `$APP_USER` and `$APP_GROUP`.
+2. Make sure any filesystem data you are accessing can be read or written to by your `$APP_USER`.
+
+!!! Note
+    Linux requires root permissions to open ports <= 1024 so you will not be able to serve http directly on 80 nor https directly on 443.
 
 ##### Basic Service Administration (Linux)
 
