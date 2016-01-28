@@ -102,7 +102,7 @@ In a typical Fathom application it's very easy to generate a 25MB+ distribution.
     <plugin>
       <groupId>com.github.chrischristo</groupId>
       <artifactId>capsule-maven-plugin</artifactId>
-      <version>0.10.3</version>
+      <version>1.0.0</version>
       <executions>
         <execution>
           <goals>
