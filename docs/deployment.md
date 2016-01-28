@@ -5,11 +5,11 @@ Fathom does not supply a deployment solution.  It does, however, recommend two a
 - [Stork], for more traditional distribution and foolproof Linux/Windows/OSX service integration
 - [Capsule], for more modern distribution
 
-## Stork
+### Stork
 
 [Stork] will generate a universal `.tar.gz` bundle of your application with shell scripts & batch files that will correctly launch your application and optionally install/remove an operating system service for your application.
 
-### Layout
+#### Layout
 ```
 YourApp
 ├── pom.xml
@@ -19,7 +19,7 @@ YourApp
             └── fathom.yml
 ```
 
-### Configuration
+#### Configuration
 
 **pom.xml**
 ```xml
@@ -54,7 +54,7 @@ YourApp
 # Stork Packaging
 # https://github.com/fizzed/java-stork
 #
-name: "fathom-fit"
+name: "fathom-fit" # $SERVICE
 domain: "com.gitblit.fathom"
 display_name: "fathom-fit"
 short_description: "Fathom Integration Test"
@@ -66,7 +66,26 @@ min_java_memory: 1024
 symlink_java: true
 ```
 
-## Capsule
+#### Quick Service Installation (Linux)
+
+These instructions assume you have root permissions.
+
+1. Unpack the Stork tarball to a directory that we'll call *$APPDIR*
+2. `cp $APPDIR/share/init.d/$SERVICE.init /etc/init.d/$SERVICE` where *$SERVICE* is the name of your service as defined in your launcher definition.
+3. `update-rc.d $SERVICE defaults`
+
+#### Declaring Environment Variables (Linux)
+
+The Stork service scripts will set environment variables defined in `/etc/default/$SERVICE`, where *$SERVICE* is the name of your service as defined in your launcher definition.
+
+    echo "MYAPP_HOME=/opt/myapp-data" > /etc/default/$SERVICE
+
+##### Basic Service Administration (Linux)
+
+    service $SERVICE start
+    service $SERVICE stop
+
+### Capsule
 
 [Capsule] describes itself as *dead-simple packaging and deployment for JVM applications*.
 
@@ -74,7 +93,7 @@ Capsule generates either a *fat-jar*, similar to [Maven's Shade plugin](http://m
 
 In a typical Fathom application it's very easy to generate a 25MB+ distribution.  This makes The *thin-jar* build particularly appealing since it is likely to be under a few MB.
 
-### Configuration
+#### Configuration
 
 **pom.xml**
 ```xml
@@ -99,6 +118,17 @@ In a typical Fathom application it's very easy to generate a 25MB+ distribution.
     </plugin>
   </plugins>
 </build>
+```
+
+## Using Environment Variables in your Microservice
+
+Environment variables may be used by your microservice in your `default.conf` configuration file to make it easier to keep your data separate from your installation.
+
+In this example we are defining a home directory of `data/` which is located within the working directory (`user.dir`) of your microservice.  We are also *conditionally* redefining that location to the value specified in the `MYAPP_HOME` environment variable, *if that environment variable exists*.
+
+```hocon
+myapp.home = "data/"
+myapp.home = ${?MYAPP_HOME}
 ```
 
 [Stork]: https://github.com/fizzed/stork
