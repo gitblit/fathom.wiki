@@ -12,7 +12,7 @@ To create your app copy & paste the following command to your console:
 mvn -B archetype:generate \
   -DarchetypeGroupId=com.gitblit.fathom \
   -DarchetypeArtifactId=fathom-archetype-standard \
-  -DarchetypeVersion=0.6.0 \
+  -DarchetypeVersion=0.8.0 \
   -DgroupId=com.mycompany \
   -DartifactId=myapp \
   -Dversion=1.0.0-SNAPSHOT \

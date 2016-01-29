@@ -4,7 +4,7 @@
 
 Pippo is a small framework for writing RESTful web applications.  It provides easy-to-use filtering, routing, template engine integration, localization (i18n), [Webjars] support, and [pretty-time] datetime rendering.
 
-**Fathom-REST** supports Pippo 0.6.x.
+**Fathom-REST** supports Pippo 0.8.x.
 
 ## Installation
 
