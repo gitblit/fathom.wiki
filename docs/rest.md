@@ -471,7 +471,7 @@ All standard [Pippo] content-type engines are supported.
 | JSON         | [FastJSON]       | [ro.pippo:pippo-fastjson]    |
 | JSON         | [Jackson]        | [ro.pippo:pippo-jackson]     |
 | YAML         | [SnakeYAML]      | [ro.pippo:pippo-snakeyaml]   |
-
+| CSV          | [CommonsCSV]     | [ro.pippo:pippo-csv]         |
 
 [Pippo]: http://pippo.ro
 [Pippo Routes]: http://www.pippo.ro/doc/routes.html
@@ -492,6 +492,7 @@ All standard [Pippo] content-type engines are supported.
 [FastJSON]: https://github.com/alibaba/fastjson
 [Jackson]: https://github.com/FasterXML/jackson
 [SnakeYAML]: https://bitbucket.org/asomov/snakeyaml
+[CommonsCSV]: https://commons.apache.org/proper/commons-csv/
 
 [ro.pippo:pippo-freemarker]: http://search.maven.org/#search|ga|1|g:"ro.pippo"%20AND%20a:"pippo-freemarker"
 [ro.pippo:pippo-jade]: http://search.maven.org/#search|ga|1|g:"ro.pippo"%20AND%20a:"pippo-jade"
@@ -506,3 +507,4 @@ All standard [Pippo] content-type engines are supported.
 [ro.pippo:pippo-fastjson]: http://search.maven.org/#search|ga|1|g:"ro.pippo"%20AND%20a:"pippo-fastjson"
 [ro.pippo:pippo-jackson]: http://search.maven.org/#search|ga|1|g:"ro.pippo"%20AND%20a:"pippo-jackson"
 [ro.pippo:pippo-snakeyaml]: http://search.maven.org/#search|ga|1|g:"ro.pippo"%20AND%20a:"pippo-snakeyaml"
+[ro.pippo:pippo-csv]: http://search.maven.org/#search|ga|1|g:"ro.pippo"%20AND%20a:"pippo-csv"
