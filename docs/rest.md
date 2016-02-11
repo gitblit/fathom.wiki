@@ -16,6 +16,12 @@ Add the **Fathom-REST** artifact.
     <artifactId>fathom-rest</artifactId>
     <version>${fathom.version}</version>
 </dependency>
+<dependency>
+    <groupId>com.gitblit.fathom</groupId>
+    <artifactId>fathom-rest-test</artifactId>
+    <version>${fathom.version}</version>
+    <scope>test</scope>
+</dependency>
 ```
 
 ## Layout
