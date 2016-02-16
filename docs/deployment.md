@@ -81,7 +81,7 @@ These instructions assume you have root permissions.
 
 The Stork service scripts will set environment variables defined in `/etc/default/$SERVICE`
 
-    echo "MYAPP_DATA=/opt/myapp-data" > /etc/default/$SERVICE
+    echo "export MYAPP_DATA=/opt/myapp-data" > /etc/default/$SERVICE
 
 #### Running your Microservice as a different user
 
