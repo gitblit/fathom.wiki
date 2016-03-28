@@ -77,6 +77,7 @@ These instructions assume you have root permissions.
 !!! Note
     Your microservice will run as *root* by default.
 
+
 #### Declaring Environment Variables (Linux)
 
 The Stork service scripts will set environment variables defined in `/etc/default/$SERVICE`
@@ -95,6 +96,13 @@ The Stork service scripts will set environment variables defined in `/etc/defaul
 
     service $SERVICE start
     service $SERVICE stop
+
+#### Service Uninstallation (Linux)
+
+These instructions assume you have root permissions.
+
+1. `service $SERVICE stop`
+2. `update-rc.d -f $SERVICE remove`
 
 ### Capsule
 
