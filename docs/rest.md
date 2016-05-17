@@ -85,6 +85,29 @@ servlets {
 }
 ```
 
+### Controlling Initialization Logging
+
+By default, **Fathom-REST** will log detailed information about your registered content-type engines and routes.  You may control this logging.
+
+```hocon
+rest {
+  # List content-type engines in the log
+  engines.log = true
+
+  routes {
+    # List ordered routes in the log
+    log = true
+
+    # Include the controller method or handler name
+    logHandlers = true
+
+    # Specify the max length of the logged route.  If any logged route exceeds
+    # this limit, all routes will be logged on two lines instead.
+    maxLineLength = 120
+  }
+}
+```
+
 ## Usage
 
 Almost everything you can read in the official [Pippo] documentation applies to **Fathom-REST**.
