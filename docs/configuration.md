@@ -70,8 +70,8 @@ This allows you to deploy a complete configuration profile built-into your appli
 application {
   name = "My Application"
   version = "1.0.0"
-  # used to generate advertised application urls for rendered pages, sent emails, etc
-  hostname = ${undertow.host}
+  # The advertised application url for rendered pages, sent emails, etc
+  url = "https://app.domain.com"
 }
 
 # Undertow server settings
@@ -82,9 +82,17 @@ undertow {
   httpsPort = 0
   ajpPort = 0
 
-  # Define the network interface for serving
+  # Define the network interface for HTTP serving
   # e.g. 0.0.0.0 will serve on all available network interfaces
-  host = "0.0.0.0"
+  httpListenAddress = "0.0.0.0"
+
+  # Define the network interface for HTTPS serving
+  # e.g. 0.0.0.0 will serve on all available network interfaces
+  httpsListenAddress = "0.0.0.0"
+
+  # Define the network interface for AJP serving
+  # e.g. 0.0.0.0 will serve on all available network interfaces
+  ajpListenAddress = "0.0.0.0"
 
   # The context path of your application.
   # This is useful if you are running your application behind a reverse proxy
