@@ -212,6 +212,7 @@ There are many realm integrations available for Fathom.
 | Memory      | [com.gitblit.fathom:fathom-security](#memory-realm)            |
 | File        | [com.gitblit.fathom:fathom-security](#file-realm)              |
 | Htpasswd    | [com.gitblit.fathom:fathom-security-htpasswd](#htpasswd-realm) |
+| Keycloak    | [com.gitblit.fathom:fathom-security-keycloak](#keycloak-realm) |
 | LDAP        | [com.gitblit.fathom:fathom-security-ldap](#ldap-realm)         |
 | JDBC        | [com.gitblit.fathom:fathom-security-jdbc](#jdbc-realm)         |
 | Redis       | [com.gitblit.fathom:fathom-security-redis](#redis-realm)       |
@@ -358,6 +359,47 @@ realms: [
   }
 ]
 ```
+----
+
+### Keycloak Realm
+
+The **Keycloak Realm** allows you to authenticate and, optionally, authorize requests using your [Keycloak identity management server](http://www.keycloak.org/).
+
+#### Installation
+
+Add the **Fathom-Security-Keycloak** artifact.
+
+```xml
+<dependency>
+    <groupId>com.gitblit.fathom</groupId>
+    <artifactId>fathom-security-keycloak</artifactId>
+    <version>${fathom.version}</version>
+</dependency>
+```
+
+#### Configuration
+
+There are two parts to configuring your Keycloak integration.
+
+1. You'll need a `conf/keycloak.json` file which your Keycloak realm will provide to you via the admin ui.
+2. You need to configure `conf/realms.conf` to specify add the `fathom.realm.keycloak.KeycloakRealm`.
+
+**conf/realms.conf**
+```hocon
+realms: [
+  {
+    # KEYCLOAK REALM
+    # Authenticates credentials from an Keycloak server.
+    name: "My Keycloak Realm"
+    type: "fathom.realm.keycloak.KeycloakRealm"
+    file: "classpath:conf/keycloak.json"
+  }
+]
+```
+
+#### Usage
+
+See [Fathom-REST Security](rest-security/#keycloak_authentication_(routes)).
 
 ----
 

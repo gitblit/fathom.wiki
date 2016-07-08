@@ -83,6 +83,37 @@ public class Routes extends RoutesModule {
 }
 ```
 
+## Keycloak Authentication (Routes)
+
+[Keycloak authentication] is a little different from the other realms since Keycloak is based on Oauth/OpenIDConnect.
+
+```java
+public class Routes extends RoutesModule {
+
+  @Inject
+  KeycloakGuard keycloakGuard;
+
+  @Override
+  protected void setup() {
+    // Define a handler for the login process.
+    // Unauthenticated requests to login will be redirected to your Keycloak server.
+    // Authenticated requests will be redirected to the root page.    
+    ALL("/login", keycloakGuard);
+    ALL("/login", ctx -> ctx.redirect("/"));
+
+    // Define the logout URL and handler.
+    // Any request to this URL will invalidate the Session.
+    ALL("/logout", new KeycloakLogoutHandler());
+
+    // Specify the URLs to guard with Keycloak authentication.
+    // Unauthenticated requests will be redirected to your Keycloak server.    
+    GET("/employees/.*", keycloakGuard);
+    POST("/employees/.*", keycloakGuard);
+  }
+}
+```
+
+
 ## Authorization
 
 ### Form Submission Authorization or Cross-Site Request Forgery Protection
@@ -277,5 +308,6 @@ public class EmployeesController extends Controller {
 
 [Basic Authentication]: https://en.wikipedia.org/wiki/Basic_access_authentication
 [Form Authentication]: https://en.wikipedia.org/wiki/Form-based_authentication
+[Keycloak Authentication]: http://www.keycloak.org/
 [Cross-Site Request Forgery]: https://en.wikipedia.org/wiki/Cross-site_request_forgery
 [Session]: http://www.pippo.ro/doc/session.html
