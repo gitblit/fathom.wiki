@@ -191,6 +191,9 @@ server {
     listen 443;
     server_name app.domain.com;
 
+    # Do not advertise version of nginx being used
+    server_tokens off;
+
     ssl_certificate           /etc/nginx/cert.crt;
     ssl_certificate_key       /etc/nginx/cert.key;
 
@@ -214,6 +217,26 @@ server {
       proxy_read_timeout  90;
 
       proxy_redirect      http://localhost:8080 https://app.domain.com;
+    }
+
+    # Allow nginx to reduce the load on your Fathom app for webjar asset requests
+    location ~* ^/webjars/$ {
+        add_header Cache-Control public;
+
+        # Equivalent to above:
+        expires     86400; # Indicate that the resource can be cached for 86400 seconds (24 hours)
+
+        etag on; # Add an ETag header with an identifier that can be stored by the client
+    }
+
+    # Allow nginx to reduce the load on your Fathom app for public asset requests
+    location ~* ^/public/$ {
+        add_header Cache-Control public;
+
+        # Equivalent to above:
+        expires     86400; # Indicate that the resource can be cached for 86400 seconds (24 hours)
+
+        etag on; # Add an ETag header with an identifier that can be stored by the client
     }
   }
 ```
