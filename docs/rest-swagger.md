@@ -59,6 +59,10 @@ swagger {
   # The transfer protocol of the API.
   schemes = [ "http", "https" ]
 
+  # Enable/disable snakecase parameter names in the generated Swagger spec
+  # e.g. mySampleParameter = my_sample_parameter
+  outputSnakeCaseParameters = false
+
   # Swagger API Specification
   info {
     # Title of your API
